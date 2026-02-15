@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TelecomAI - Smart Churn Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+
+
+<div class="header">
+    🌈 TelecomAI - Smart Churn Predictor
+</div>
+
+
+<div class="container">
+
+    <div class="left">
+        <h1>AI-Powered Customer Analytics</h1>
+        <p>
+            This system predicts customer churn in real time using machine learning.
+            It helps telecom and SaaS companies identify high-risk customers and
+            take preventive actions to improve retention.
+        </p>
+        <p>
+            Enter customer details on the right panel to get instant prediction.
+        </p>
+    </div>
+
+    <div class="right">
+        <div class="form-box">
+            <h2>Churn Prediction Panel</h2>
+
+            <form method="post">
+                <input type="number" name="tenure" placeholder="Customer Tenure (Months)" required>
+                <input type="number" name="monthly" placeholder="Monthly Charges" required>
+                <input type="number" name="support" placeholder="Number of Support Calls" required>
+
+                <select name="contract">
+                    <option value="month">Month-to-Month Contract</option>
+                    <option value="year">Yearly Contract</option>
+                </select>
+
+                <button type="submit">Run AI Prediction</button>
+            </form>
+
+            {% if prediction %}
+            <div class="result 
+                {% if 'Stay' in prediction %}stay{% else %}churn{% endif %}">
+                {{ prediction }}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
